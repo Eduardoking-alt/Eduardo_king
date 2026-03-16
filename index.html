@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad Educativa Eduardo Kingman Riofrío</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+:root {
+  --azul: #1E3A8A;
+  --azul-claro: #90D5FF;
+  --azul-principal: #2563EB;
+  --rojo: #DC2626;
+  --rojo-oscuro: #991B1B;
+  --verde-principal: #22C55E;
+  --verde-claro: #86EFAC;
+  --gris: #f5f5f5;
+  --gris-claro: #F3F4F6;
+  --gris-texto: #4B5563;
+  --gris-oscuro: #1F2937;
+  --blanco: #FFFFFF;
+  --naranja: #F97316;
+}
+
+/* ================= HEADER ================= */
+.main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo-box {
+  background: var(--blanco);
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 0 60px 60px 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 1001;
+}
+
+.logo-box img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-weight: 800;
+  color: var(--rojo);
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.nav-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.top-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+  font-size: 14px;
+}
+
+.top-bar a:hover {
+  color: var(--azul-claro);
+}
+
+.btn-contact {
+  background: var(--rojo);
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-contact:hover {
+  background: var(--blanco);
+  color: var(--rojo);
+  transform: translateY(-2px);
+}
+
+.navbar {
+  background: var(--blanco);
+  padding: 10px 25px;
+  border-radius: 50px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  align-items: center;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--gris-oscuro);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background: var(--gris-claro);
+  color: var(--rojo);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--blanco);
+  min-width: 240px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  border: 2px solid var(--azul-claro);
+  overflow: hidden;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  padding: 12px 18px;
+  color: var(--gris-oscuro);
+  font-size: 14px;
+  text-transform: none;
+  border-bottom: 1px solid var(--gris-claro);
+}
+
+.dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+  background: linear-gradient(90deg, var(--azul-claro) 0%, var(--verde-claro) 100%);
+  color: var(--azul);
+  padding-left: 22px;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 10px;
+  background: var(--rojo);
+  border-radius: 8px;
+  z-index: 1001;
+}
+
+.mobile-toggle span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hero-content h2 {
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content h1 {
+  font-size: 60px;
+  font-weight: 900;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  line-height: 1.1;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.4);
+  border: 2px solid white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.slider-btn:hover {
+  background: white;
+}
+
+.slider-btn i {
+  color: white;
+  font-size: 18px;
+}
+
+.prev { left: 30px; }
+.next { right: 30px; }
+
+.dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  width: 35px;
+  background: white;
+}
+
+/* ================= SECCIONES ================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--azul);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--gris-texto);
+  margin-bottom: 3rem;
+}
+
+/* Misión Visión */
+.mision-vision-section {
+  padding: 8rem 0 6rem;
+  background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('visision-mision.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.mv-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.mv-card {
+  background: rgba(255,255,255,0.95);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  border-left: 6px solid var(--azul-principal);
+  transition: all 0.3s ease;
+}
+
+.mv-card:hover {
+  transform: translateY(-8px);
+}
+
+.mv-card.vision {
+  border-left-color: var(--rojo);
+}
+
+.mv-card h3 {
+  font-size: 1.8rem;
+  color: var(--azul);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mv-card p {
+  line-height: 1.8;
+  text-align: justify;
+  margin-bottom: 1rem;
+  color: var(--gris-texto);
+}
+
+.mv-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+
+/* Acerca Section */
+.acerca-nuevo-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+.acerca-bloque {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.acerca-imagen-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.acerca-imagen-container img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.acerca-contenido h3 {
+  font-size: 2rem;
+  color: var(--azul);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.acerca-contenido p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: var(--gris-texto);
+}
+
+/* Valores */
+.valores-section {
+  background: rgba(255,255,255,0.96);
+  padding: 3.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+  border-top: 5px solid var(--verde-principal);
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.valor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #dbeafe, #bbf7d0);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.valor-item:hover {
+  transform: translateY(-6px);
+}
+
+.valor-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.valor-item h4 {
+  color: var(--azul);
+  font-size: 1.1rem;
+}
+
+/* Metodología */
+.metodologia-niveles-section {
+  padding: 5rem 0;
+  background: var(--blanco);
+}
+
+.metodologia-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.metodologia-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  position: relative;
+}
+
+.metodologia-images img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.metodologia-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  background: var(--blanco);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.metodologia-logo img {
+  width: 70px;
+  height: 70px;
+}
+
+.metodologia-text h3 {
+  font-size: 1rem;
+  color: var(--azul);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.metodologia-text h2 {
+  font-size: 2.5rem;
+  color: var(--rojo);
+  margin-bottom: 1rem;
+}
+
+.metodologia-text .divider {
+  width: 80px;
+  height: 4px;
+  background: var(--azul);
+  margin-bottom: 2rem;
+}
+
+.metodologia-text p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+  text-align: justify;
+  color: var(--gris-texto);
+}
+
+.btn-info {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--azul-principal);
+  color: var(--blanco);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-info:hover {
+  background: var(--rojo);
+  transform: translateY(-2px);
+}
+
+/* Niveles */
+.niveles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.nivel-card {
+  background: var(--blanco);
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+  border-top: 4px solid var(--azul-principal);
+}
+
+.nivel-card:nth-child(2) {
+  border-top-color: var(--verde-principal);
+}
+
+.nivel-card:nth-child(3) {
+  border-top-color: var(--rojo);
+}
+
+.nivel-card:hover {
+  transform: translateY(-10px);
+}
+
+.nivel-icon-img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nivel-card h3 {
+  font-size: 1.5rem;
+  color: var(--azul);
+  margin-bottom: 1rem;
+}
+
+.nivel-card p {
+  line-height: 1.6;
+  color: var(--gris-texto);
+}
+
+/* Footer */
+.main-footer {
+  background: linear-gradient(135deg, rgba(30,58,138,0.95) 0%, rgba(37,99,235,0.95) 100%);
+  color: var(--blanco);
+  padding: 4rem 0 1rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.main-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('pie.png') center/cover no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.main-footer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30,58,138,0.5);
+  z-index: 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-col h4 {
+  color: var(--blanco);
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--verde-claro);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+  color: var(--blanco);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-col ul li a:hover {
+  opacity: 1;
+  color: var(--verde-claro);
+  padding-left: 5px;
+}
+
+.footer-contacto {
+  background: var(--naranja);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.footer-contacto h4 {
+  color: var(--blanco);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.footer-contacto p {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.footer-form .form-group {
+  margin-bottom: 0.75rem;
+}
+
+.footer-form label {
+  display: block;
+  color: var(--blanco);
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.footer-form input,
+.footer-form textarea,
+.footer-form select {
+  width: 100%;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.footer-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.footer-form .btn-enviar {
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--azul-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.footer-form .btn-enviar:hover {
+  background: var(--rojo);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 968px) {
+  .mobile-toggle {
+    display: flex;
+  }
+  
+  .header-container {
+    padding: 0.5rem 1rem;
+  }
+  
+  .logo-box {
+    width: 100%;
+    justify-content: center;
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 0.5rem;
+    padding: 10px 20px;
+  }
+  
+  .logo-box img {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .logo-text {
+    font-size: 14px;
+  }
+  
+  .nav-area {
+    width: 100%;
+    align-items: center;
+    margin-left: 0;
+  }
+  
+  .top-bar {
+    display: none;
+  }
+  
+  .navbar {
+    display: none;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 0.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .navbar.active {
+    display: block;
+    max-height: 600px;
+  }
+  
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .navbar li {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .navbar a {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    width: 100%;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 1px solid var(--gris-claro);
+    margin-top: 0.5rem;
+    display: none;
+    width: 100%;
+  }
+  
+  .dropdown-menu.show {
+    display: flex;
+  }
+  
+  .hero {
+    height: 100vh;
+  }
+  
+  .hero-content h1 {
+    font-size: 32px;
+  }
+  
+  .hero-content h2 {
+    font-size: 18px;
+  }
+  
+  .hero-content p {
+    font-size: 14px;
+  }
+  
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .prev { left: 10px; }
+  .next { right: 10px; }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .mision-vision-section {
+    padding: 7rem 0 4rem;
+  }
+  
+  .mv-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .mv-card {
+    padding: 1.5rem;
+  }
+  
+  .mv-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .acerca-nuevo-section {
+    padding: 3rem 0;
+  }
+  
+  .acerca-bloque {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  .acerca-imagen-container img {
+    height: 300px;
+  }
+  
+  .acerca-contenido h3 {
+    font-size: 1.5rem;
+  }
+  
+  .valores-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .metodologia-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .metodologia-images {
+    order: -1;
+  }
+  
+  .metodologia-text h2 {
+    font-size: 2rem;
+  }
+  
+  .niveles-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nivel-icon-img {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 28px;
+  }
+  
+  .hero-content h2 {
+    font-size: 16px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .mv-card h3 {
+    font-size: 1.3rem;
+  }
+  
+  .metodologia-text h2 {
+    font-size: 1.8rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo-box">
+      <img src="logo-kingman.png" alt="Logo">
+      <div class="logo-text">EDUARDO<br>KINGMAN RIOFRÍO</div>
+    </div>
+    
+    <div class="nav-area">
+      <div class="top-bar">
+        <a href="mailto:eduardo.kingman11@gmail.com">
+          <i class="fas fa-envelope"></i> eduardo.kingman11@gmail.com
+        </a>
+        <a href="https://www.facebook.com/share/1AYH7w3nQB/" target="_blank">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a class="btn-contact" href="#contacto">
+          <i class="fas fa-envelope"></i> Contáctenos
+        </a>
+      </div>
+      
+      <nav class="navbar" id="navbar">
+        <ul>
+          <li><a href="index.html" class="active">INICIO</a></li>
+          <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event)">
+              QUIÉNES SOMOS <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="#acerca">Acerca de Nosotros</a></li>
+              <li><a href="#mision-vision">Misión y Visión</a></li>
+              <li><a href="principios-valores.html">Principios y Valores</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" onclick="toggleDropdown(event)">
+              ACADÉMICO <i class="fas fa-chevron-down"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="#niveles">Niveles Educativos</a></li>
+              <li><a href="requisitos.html">Requisitos de Matrícula</a></li>
+              <li><a href="uniforme.html">Uso Adecuado del Uniforme</a></li>
+            </ul>
+          </li>
+          <li><a href="galeria.html">GALERÍA</a></li>
+          <li><a href="#contacto">CONTACTO</a></li>
+        </ul>
+      </nav>
+    </div>
+    
+    <div class="mobile-toggle" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slide active">
+    <img src="educacion.png" alt="Educación">
+  </div>
+  <div class="hero-slide">
+    <img src="galeria.png" alt="Conocenos">
+  </div>
+  <div class="hero-slide">
+    <img src="conocenos.png" alt="Metodología">
+  </div>
+  <div class="hero-slide">
+    <img src="cuarta.png" alt="Ambiente">
+  </div>
+  
+  <div class="hero-overlay"></div>
+  
+  <div class="slider-btn prev" onclick="moveSlide(-1)">
+    <i class="fas fa-chevron-left"></i>
+  </div>
+  <div class="slider-btn next" onclick="moveSlide(1)">
+    <i class="fas fa-chevron-right"></i>
+  </div>
+  
+  <div class="dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+    <span class="dot" onclick="goToSlide(3)"></span>
+  </div>
+</section>
+
+<!-- MISIÓN VISIÓN -->
+<section class="mision-vision-section" id="mision-vision">
+  <div class="container">
+    <div class="mv-container">
+      <div class="mv-card">
+        <h3><i class="fas fa-bullseye"></i>Misión</h3>
+        <p>
+          La Escuela de Educación Básica Particular Eduardo Kingman Riofrío tiene como misión brindar una educación integral,
+          humanista y de calidad, orientada al desarrollo de competencias académicas, artísticas, tecnológicas y sociales en niños y niñas de la comunidad salitreña.
+        </p>
+        <p>
+          Nuestro compromiso es formar estudiantes responsables, críticos, creativos y respetuosos de la diversidad, fortaleciendo valores de solidaridad, justicia y respeto al entorno.
+        </p>
+        <img src="mision.jpeg" alt="Misión">
+      </div>
+      
+      <div class="mv-card vision">
+        <h3><i class="fas fa-eye"></i>Visión</h3>
+        <p>
+          Ser una institución educativa referente en el cantón Salitre y la provincia del Guayas, reconocida por ofrecer una formación integral, inclusiva y de excelencia académica.
+        </p>
+        <p>
+          Aspiramos a que nuestros estudiantes desarrollen pensamiento crítico, sensibilidad social y compromiso con su comunidad.
+        </p>
+        <img src="vision.png" alt="Visión">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACERCA DE NOSOTROS -->
+<section class="acerca-nuevo-section" id="acerca">
+  <div class="container">
+    <h2 class="section-title">Acerca De Nosotros</h2>
+    <p class="section-subtitle">Conoce nuestra historia y filosofía educativa</p>
+    
+    <div class="acerca-bloque">
+      <div class="acerca-imagen-container">
+        <img src="visision-mision.png" alt="Nuestra Escuela">
+      </div>
+      <div class="acerca-contenido">
+        <h3><i class="fas fa-heart" style="color: var(--rojo);"></i>Nuestra Filosofía</h3>
+        <p>
+          En la Escuela de Educación Básica Eduardo Kingman Riofrío creemos que cada niño y niña
+          merece crecer en un lugar donde se sienta <strong>seguro, valorado y feliz</strong>.
+        </p>
+        <p>
+          Nuestro propósito es acompañarlos en cada paso de su aprendizaje, no solo enseñándoles
+          conocimientos, sino también guiándolos para que descubran sus talentos.
+        </p>
+      </div>
+    </div>
+    
+    <div class="acerca-bloque">
+      <div class="acerca-contenido">
+        <h3><i class="fas fa-palette" style="color: var(--naranja);"></i>Inspiración Kingman</h3>
+        <p>
+          Nos inspira la vida y obra de <strong>Eduardo Kingman</strong>, ecuatoriano que defendió
+          la dignidad de las personas y expresó con arte la grandeza de nuestro pueblo.
+        </p>
+        <p>
+          Queremos que nuestros estudiantes se reconozcan orgullosos de sus raíces y desarrollen
+          creatividad y confianza en sí mismos.
+        </p>
+      </div>
+      <div class="acerca-imagen-container">
+        <img src="visision-mision2.jpeg" alt="Actividades Culturales">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGÍA Y NIVELES -->
+<section class="metodologia-niveles-section">
+  <div class="container">
+    <h2 class="section-title">Nuestra Metodología</h2>
+    <p class="section-subtitle">Formación integral con excelencia académica y valores</p>
+    
+    <div class="metodologia-content">
+      <div class="metodologia-images">
+        <img src="cambiar1.jpeg" alt="Estudiantes">
+        <img src="foto2.jpeg" alt="Clase">
+        <div class="metodologia-logo">
+          <img src="logo-kingman.png" alt="Logo">
+        </div>
+        <img src="foto3.jpeg" alt="Actividad">
+        <img src="foto4.jpeg" alt="Aprendizaje">
+      </div>
+      
+      <div class="metodologia-text">
+        <h3>CONÓCENOS</h3>
+        <h2>Nuestra metodología</h2>
+        <div class="divider"></div>
+        <p>
+          Nuestra institución desarrolla un proceso educativo integral que acompaña a los estudiantes 
+          desde los niveles iniciales hasta décimo año de Educación General Básica.
+        </p>
+        <p>
+          A través de estrategias didácticas dinámicas, el trabajo colaborativo y el uso responsable 
+          de la tecnología, promovemos el pensamiento crítico y la creatividad.
+        </p>
+        <a href="metodologia.html" class="btn-info">Más información</a>
+      </div>
+    </div>
+    
+    <h2 class="section-title" style="margin-top: 5rem;">Niveles Educativos</h2>
+    <p class="section-subtitle">Acompañamos a tus hijos en cada etapa de su formación</p>
+    
+    <div class="niveles-grid" id="niveles">
+      <div class="nivel-card">
+        <img src="inicial.jpeg" alt="Educación Inicial" class="nivel-icon-img">
+        <h3>Educación Inicial/Básica Elemental</h3>
+        <p>Estimulación temprana y desarrollo de habilidades básicas en un ambiente seguro y cariñoso.</p>
+      </div>
+      
+      <div class="nivel-card">
+        <img src="basica.jpeg" alt="Educación Básica" class="nivel-icon-img">
+        <h3>Educación Básica Media</h3>
+        <p>Formación académica sólida para estudiantes de 5.º a 7.º de Educación Básica.</p>
+      </div>
+      
+      <div class="nivel-card">
+        <img src="preparatoria.jpeg" alt="Preparatoria" class="nivel-icon-img">
+        <h3>Educación Básica Superior</h3>
+        <p>Preparación integral para la transición hacia la educación media, de 8.º a 10.º.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer" id="contacto">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>QUIÉNES SOMOS</h4>
+        <ul>
+          <li><a href="#mision-vision">Misión y Visión</a></li>
+          <li><a href="principios-valores.html">Nuestros Principios y Valores</a></li>
+          <li><a href="#acerca">Sobre Nosotros</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>ACADÉMICO</h4>
+        <ul>
+          <li><a href="#niveles">Niveles Educativos</a></li>
+          <li><a href="requisitos.html">Requisitos de Matrícula</a></li>
+          <li><a href="uniforme.html">Uso Adecuado del Uniforme</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <div class="footer-contacto">
+          <h4>¿Tienes alguna pregunta?</h4>
+          <p><i class="fas fa-envelope"></i> eduardo.kingman11@gmail.com</p>
+          <p><i class="fas fa-clock"></i> Atención: 08h00 a 13h00</p>
+          
+          <form class="footer-form">
+            <div class="form-group">
+              <label>Nombre:</label>
+              <input type="text" required>
+            </div>
+            <div class="form-group">
+              <label>Correo:</label>
+              <input type="email" required>
+            </div>
+            <div class="form-group">
+              <label>Consulta:</label>
+              <textarea required></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">
+              <i class="fas fa-paper-plane"></i> Enviar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Unidad Educativa Eduardo Kingman Riofrío. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Carrusel
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.dot');
+const totalSlides = slides.length;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove('active');
+    if (dots[i]) dots[i].classList.remove('active');
+    if (i === index) {
+      slide.classList.add('active');
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  showSlide(currentSlide);
+}
+
+function moveSlide(dir) {
+  currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+  showSlide(currentSlide);
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 4000);
+
+// Dropdown Mobile
+function toggleDropdown(e) {
+  if (window.innerWidth <= 968) {
+    e.preventDefault();
+    const menu = e.currentTarget.nextElementSibling;
+    if (menu) menu.classList.toggle('show');
+  }
+}
+
+// Mobile Menu
+function toggleMobileMenu() {
+  const nav = document.getElementById('navbar');
+  if (nav) nav.classList.toggle('active');
+}
+
+// Cerrar dropdowns al hacer clic fuera
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.dropdown')) {
+    document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+  }
+});
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.main-header');
+  if (header) {
+    if (window.scrollY > 100) {
+      header.style.background = 'rgba(255,255,255,0.95)';
+      header.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+    } else {
+      header.style.background = 'transparent';
+      header.style.boxShadow = 'none';
+    }
+  }
+});
+</script>
+
+</body>
+</html>
